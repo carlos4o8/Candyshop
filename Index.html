@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sweet Spot Candy Co.</title>
+  <meta name="description" content="Small-batch candy bundles, sour mixes, and sweet treats. Local pickup and shipping available." />
+  <style>
+    :root{
+      --bg:#0b0b12; --card:#141424; --text:#f4f4ff; --muted:#b8b8d6;
+      --accent:#ff4fd8; --accent2:#7c5cff; --good:#28d17c;
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(1000px 600px at 10% -10%, rgba(255,79,216,.35), transparent 60%),
+                  radial-gradient(900px 500px at 110% 10%, rgba(124,92,255,.35), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+    }
+    a{color:inherit}
+    .wrap{max-width:1050px; margin:0 auto; padding:22px}
+    header{
+      display:flex; align-items:center; justify-content:space-between; gap:14px;
+      position:sticky; top:0; background:rgba(11,11,18,.75); backdrop-filter: blur(10px);
+      border-bottom:1px solid rgba(255,255,255,.08);
+      padding:14px 22px; z-index:10;
+    }
+    .brand{display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.2px}
+    .logo{
+      width:36px; height:36px; border-radius:12px;
+      background: conic-gradient(from 180deg, var(--accent), var(--accent2), var(--accent));
+      box-shadow:0 10px 30px rgba(255,79,216,.18);
+    }
+    nav{display:flex; gap:14px; color:var(--muted); font-weight:600}
+    nav a{text-decoration:none; opacity:.9}
+    nav a:hover{opacity:1; color:var(--text)}
+    .pill{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:10px 12px; border-radius:999px;
+      background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.08);
+      color:var(--muted);
+    }
+    .hero{
+      display:grid; grid-template-columns: 1.2fr .8fr; gap:20px;
+      padding:40px 0 16px;
+      align-items:stretch;
+    }
+    .heroCard{
+      background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.03));
+      border:1px solid rgba(255,255,255,.10);
+      border-radius: var(--radius);
+      padding:26px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.35);
+    }
+    h1{margin:0 0 12px; font-size:44px; line-height:1.05}
+    .sub{color:var(--muted); font-size:16px; line-height:1.55; margin:0 0 18px}
+    .ctaRow{display:flex; flex-wrap:wrap; gap:10px; margin-top:14px}
+    .btn{
+      appearance:none; border:none; cursor:pointer;
+      padding:12px 14px; border-radius:14px;
+      font-weight:800;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color:#0b0b12;
+      box-shadow: 0 16px 40px rgba(255,79,216,.18);
+    }
+    .btn.secondary{
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.12);
+      color:var(--text);
+      box-shadow:none;
+    }
+    .stats{
+      display:grid; gap:12px;
+      grid-template-columns:1fr; align-content:start;
+    }
+    .stat{
+      background: rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius);
+      padding:16px;
+    }
+    .stat b{font-size:18px}
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:14px;
+      padding:22px 0 30px;
+    }
+    .card{
+      background: rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.10);
+      border-radius: var(--radius);
+      padding:16px;
+      display:flex; flex-direction:column; gap:10px;
+      min-height: 210px;
+    }
+    .tag{font-size:12px; color:var(--muted)}
+    .price{font-size:18px; font-weight:900}
+    .row{display:flex; justify-content:space-between; align-items:center; gap:10px}
+    .miniBtn{
+      padding:10px 12px; border-radius:12px; cursor:pointer;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.08);
+      color:var(--text); font-weight:800;
+    }
+    .miniBtn:hover{border-color:rgba(255,255,255,.25)}
+    .sectionTitle{font-size:20px; font-weight:900; margin:18px 0 8px}
+    .banner{
+      background: linear-gradient(135deg, rgba(255,79,216,.25), rgba(124,92,255,.25));
+      border:1px solid rgba(255,255,255,.14);
+      border-radius: var(--radius);
+      padding:16px;
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+    }
+    footer{
+      padding:24px 0 40px; color:var(--muted);
+      border-top:1px solid rgba(255,255,255,.08);
+    }
+    .cart{
+      font-weight:900; color:var(--text);
+    }
+    @media (max-width: 900px){
+      .hero{grid-template-columns:1fr; padding-top:18px}
+      h1{font-size:38px}
+      .grid{grid-template-columns:1fr}
+      header{position:static}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo"></div>
+      <div>Sweet Spot Candy Co.</div>
+    </div>
+    <nav>
+      <a href="#shop">Shop</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="pill cart">🛒 Cart: <span id="cartCount">0</span></div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" id="top">
+      <div class="heroCard">
+        <div class="pill">✨ Small-batch • Fresh packs • Fast pickup/shipping</div>
+        <h1>Sweet, sour, and everything in between.</h1>
+        <p class="sub">
+          We make candy bundles and custom mixes. Perfect for gifts, parties, or late-night cravings.
+          Order online and choose local pickup or shipping.
+        </p>
+        <div class="ctaRow">
+          <a class="btn" href="#shop" style="text-decoration:none; display:inline-block;">Shop Best Sellers</a>
+          <a class="btn secondary" href="#contact" style="text-decoration:none; display:inline-block;">Custom Order</a>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <b>🍬 Build-a-Mix</b><br/>
+          <span class="tag">Pick 3–6 candies, we pack it fresh.</span>
+        </div>
+        <div class="stat">
+          <b>🚚 Pickup or Ship</b><br/>
+          <span class="tag">Local pickup + nationwide shipping options.</span>
+        </div>
+        <div class="stat">
+          <b>⭐ Fan Favorites</b><br/>
+          <span class="tag">Sour belts, peach rings, gummies, and more.</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="banner" id="about">
+      <div>
+        <div class="sectionTitle" style="margin:0 0 4px">About the shop</div>
+        <div class="tag">A small local candy business — quick, clean, and customer-first.</div>
+      </div>
+      <a class="miniBtn" href="#contact" style="text-decoration:none;">Ask a question</a>
+    </div>
+
+    <div class="sectionTitle" id="shop">Shop</div>
+    <div class="tag">Tap “Add” to build your cart (demo). For real orders, use the contact button.</div>
+
+    <section class="grid">
+      <article class="card">
+        <div class="tag">Best Seller</div>
+        <div style="font-size:18px; font-weight:900">Sour Mix Bundle</div>
+        <div class="tag">Sour belts, worms, and tangy gummies.</div>
+        <div class="row">
+          <div class="price">$12</div>
+          <button class="miniBtn" onclick="addToCart('Sour Mix Bundle')">Add</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="tag">Customer Favorite</div>
+        <div style="font-size:18px; font-weight:900">Gummy Party Pack</div>
+        <div class="tag">Peach rings, bears, and classic gummies.</div>
+        <div class="row">
+          <div class="price">$15</div>
+          <button class="miniBtn" onclick="addToCart('Gummy Party Pack')">Add</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="tag">Customizable</div>
+        <div style="font-size:18px; font-weight:900">Build-a-Mix (Pick 5)</div>
+        <div class="tag">Tell us your favorites — we’ll pack it.</div>
+        <div class="row">
+          <div class="price">$18</div>
+          <a class="miniBtn" href="#contact" style="text-decoration:none;">Customize</a>
+        </div>
+      </article>
+    </section>
+
+    <div class="sectionTitle" id="contact">Contact / Order</div>
+    <div class="heroCard" style="padding:18px">
+      <p class="sub" style="margin:0 0 12px">
+        Want a custom candy mix or bulk order? Send your order details and we’ll reply with pricing + pickup/shipping options.
+      </p>
+      <div class="ctaRow">
+        <a class="btn" id="emailLink" href="mailto:youremail@example.com?subject=Sweet%20Spot%20Order&body=Hi%20Sweet%20Spot!%0A%0AName:%0APhone:%0AOrder%20Details:%0APickup%20or%20Shipping:%0A%0AThanks!" style="text-decoration:none; display:inline-block;">
+          Email to Order
+        </a>
+        <button class="btn secondary" onclick="copyTemplate()">Copy Order Template</button>
+      </div>
+      <p class="tag" id="copied" style="margin-top:10px;"></p>
+    </div>
+
+    <footer>
+      <div class="tag">© <span id="year"></span> Sweet Spot Candy Co. • San Jose, CA</div>
+    </footer>
+  </main>
+
+  <script>
+    const cartCountEl = document.getElementById('cartCount');
+    let cartCount = 0;
+
+    function addToCart(item){
+      cartCount++;
+      cartCountEl.textContent = cartCount;
+    }
+
+    function copyTemplate(){
+      const text =
+`Hi Sweet Spot!
+
+Name:
+Phone:
+Order Details:
+Pickup or Shipping:
+
+Thanks!`;
+      navigator.clipboard.writeText(text).then(()=>{
+        document.getElementById('copied').textContent = "Copied! Paste it into a text/email to order.";
+        setTimeout(()=>document.getElementById('copied').textContent="", 2500);
+      });
+    }
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
